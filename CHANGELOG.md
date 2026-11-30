@@ -29,6 +29,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a typed user prompt. Older recordings that only carry
   `parentToolCallId` still work.
 
+### Changed — sync with Copilot CLI 1.0.115–1.0.117
+- Assistant replies and other rendered markdown show `&amp;`, `&lt;`,
+  `&gt;`, `&quot;` and `&#39;` as the characters they stand for. Inline
+  code and code fences stay verbatim (CLI 1.0.115).
+- `Asked user` rows for form-style questions (`requestedSchema`) show the
+  `message` the user actually saw, ahead of a `question` argument
+  (CLI 1.0.115).
+
 ### Changed — match today's Copilot CLI (1.0.10x)
 - Colors now follow the CLI's default GitHub theme (dark + light),
   emitted as 24-bit color where supported with an xterm-256 fallback

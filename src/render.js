@@ -904,7 +904,13 @@ async function animateAskUser(player, question, fields, answer) {
 async function emitAskUser(startEv, resultEv, human, player) {
     const d = startEv.data || {};
     const args = d.arguments || {};
-    const question = String(args.question ?? args.message ?? "").trim();
+    // Form-style questions (requestedSchema) show `message`, as the CLI
+    // does since 1.0.115; otherwise `question`, then `message`.
+    const asked =
+        args.requestedSchema !== undefined && typeof args.message === "string"
+            ? args.message
+            : typeof args.question === "string" ? args.question : args.message;
+    const question = String(asked ?? "").trim();
     const fields = extractAskUserFields(args);
     const answer = resolveAskUserAnswer(fields, resultEv?.data, human);
 

@@ -56,11 +56,20 @@ export function renderMdInline(s) {
     return s.replace(new RegExp(NBSP, "g"), " ");
 }
 
+// The CLI (1.0.115+) shows these HTML character references in reply text
+// as the characters they stand for, leaving inline code and fences as-is.
+const ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
+const ENTITY_OR_CHIP = new RegExp(`(${CHIP_OPEN}[^${CHIP_CLOSE}]*${CHIP_CLOSE})|&(?:amp|lt|gt|quot|#39);`, "g");
+
+function decodeEntities(protectedText) {
+    return protectedText.replace(ENTITY_OR_CHIP, (m, chipText) => chipText ?? ENTITIES[m]);
+}
+
 // Wrap a markdown line while counting inline-code chips at their padded
 // width. Returned fragments still contain markdown; feed them to
 // renderMdInline.
 function wrapMd(text, indent) {
-    return wrapLines(protectInlineCode(text), indent).map((w) =>
+    return wrapLines(decodeEntities(protectInlineCode(text)), indent).map((w) =>
         w
             .replace(
                 new RegExp(`${CHIP_OPEN}${NBSP}([^${CHIP_CLOSE}]*)${NBSP}${CHIP_CLOSE}`, "g"),

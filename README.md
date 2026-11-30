@@ -201,7 +201,8 @@ call, with the CLI's icons and file-type badges:
 ```
 
 Assistant replies stream out line-by-line with light markdown rendering
-(bold, inline-code chips, lists, headings, code fences).
+(bold, inline-code chips, lists, headings, code fences, and the CLI's
+`&amp;`/`&lt;`/`&gt;`/`&quot;`/`&#39;` decoding outside code).
 
 ### Fidelity
 
